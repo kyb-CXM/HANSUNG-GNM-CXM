@@ -306,6 +306,12 @@ td.num{font-variant-numeric:tabular-nums;}
     e.total++;
   });
 
+  // 0건이어도 표시할 인원 (케빈님 12/4 요청)
+  [{team:"강남9팀",sc:"김영민"},{team:"강남9팀",sc:"한태종"}].forEach(function(z){
+    var k=z.team+"||"+z.sc; if(!bySC[k]) bySC[k]={team:z.team, sc:z.sc, Kakao:0, OneWeb:0, STS:0, total:0};
+    if(teamOrder.indexOf(z.team)===-1) teamOrder.push(z.team);
+  });
+
   var teamRank = document.getElementById("teamRank");
   (function(){
     var tp = {}, tc = {};
