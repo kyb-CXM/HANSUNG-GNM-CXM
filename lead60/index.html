@@ -219,7 +219,7 @@ td.num{font-variant-numeric:tabular-nums;}
   <header>
     <h1>50일 정체 리드 현황</h1>
     <p class="sub">강남 전시장 · 정체단계 수락 · Created Date 50일 이상 경과 · 무활동 30일 이상 · 기준일 2026-12-09</p>
-    <p class="note">Application Name이 Kakao / OneWeb / STS인 수락 건 중 Last Modified Date가 2026-12-01~2026-12-09(12월) 기준인 건은 제외(총 21건). 붉은 깜박임 = 담당 리드 전부가 생성 후 한 번도 수정되지 않은(경과일=무활동일) 담당자. 아래 "팀별 유입현황" 표에서 담당자 이름을 누르면 엑셀 시트 형태의 상세 리드 목록이 펼쳐집니다.</p>
+    <p class="note">Application Name이 Kakao / OneWeb / STS인 수락 건 중 Last Modified Date가 2026-12-01~2026-12-09(12월) 기준인 건은 제외(총 21건). 붉은 깜박임 = 담당 리드의 절반 이상이 생성 후 한 번도 수정되지 않은(경과일=무활동일) 담당자. 아래 "팀별 유입현황" 표에서 담당자 이름을 누르면 엑셀 시트 형태의 상세 리드 목록이 펼쳐집니다.</p>
   </header>
 
   <div class="kpi-row" id="kpiRow"></div>
@@ -359,10 +359,11 @@ td.num{font-variant-numeric:tabular-nums;}
       if(pv){
         if(s.total < pv.total){ badge = '<span class="chg down">복구 ✓ ▼'+(pv.total-s.total)+'</span>'; }
       }
-      // 12/9 규칙: 담당 리드 전부가 생성 후 한 번도 수정되지 않은(경과일=무활동일) 직원은 붉은 깜박임
+      // 12/9 규칙: 담당 리드 절반 이상이 생성 후 한 번도 수정되지 않은(경과일=무활동일) 직원은 붉은 깜박임
       var mine = DATA.filter(function(r){ return r.team===team && r.sc===s.sc; });
-      if(mine.length>0 && mine.every(function(r){ return r.elapsed===r.inactive; })){
-        badge = '<span class="chg s9">확인 필요 · 생성 후 활동 없음 '+mine.length+'건</span>';
+      var untouched = mine.filter(function(r){ return r.elapsed===r.inactive; }).length;
+      if(mine.length>0 && untouched*2>=mine.length){
+        badge = '<span class="chg s9">확인 필요 · 생성 후 활동 없음 '+untouched+'/'+mine.length+'건</span>';
         btn.classList.add("st9");
       }
       btn.innerHTML = '<span class="name">'+s.sc+'</span><span class="meta"><span class="total-chip">'+fmt(s.total)+'건</span></span>'+badge;
